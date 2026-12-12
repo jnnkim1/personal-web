@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f2e7;
+  --color-linen: #e9dfcd;
+  --color-forest: #293a2d;
+  --color-moss: #6f8064;
+  --color-sage: #aeb9a0;
+  --color-rose: #a85f62;
+  --color-marigold: #d1a24f;
+  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-cream);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-forest);
+  }
+}
+
+@layer components {
+  .display-font {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  .paper-texture {
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgb(111 128 100 / 0.07) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 80% 65%, rgb(168 95 98 / 0.05) 0 1px, transparent 1.5px);
+    background-size: 24px 24px, 31px 31px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-forest) 58%, transparent);
+  }
+
+  .nav-link {
+    position: relative;
+    color: color-mix(in srgb, var(--color-forest) 76%, transparent);
+    transition: color 180ms ease;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.4rem;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-forest);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .button-primary {
+    border: 1px solid var(--color-forest);
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .button-primary:hover {
+    background: var(--color-rose);
+    border-color: var(--color-rose);
+    transform: translateY(-2px);
+  }
+
+  .button-secondary {
+    border: 1px solid color-mix(in srgb, var(--color-forest) 30%, transparent);
+    background: color-mix(in srgb, var(--color-cream) 70%, transparent);
+    color: var(--color-forest);
+  }
+
+  .button-secondary:hover {
+    background: var(--color-linen);
+    transform: translateY(-2px);
+  }
+
+  .seal {
+    box-shadow:
+      0 0 0 3px var(--color-cream),
+      0 0 0 4px color-mix(in srgb, var(--color-forest) 35%, transparent);
+  }
+
+  .botanical-frame::before,
+  .botanical-frame::after {
+    position: absolute;
+    z-index: 2;
+    width: 8rem;
+    height: 1px;
+    content: "";
+    background: color-mix(in srgb, var(--color-moss) 45%, transparent);
+  }
+
+  .botanical-frame::before {
+    top: 12%;
+    left: 0;
+  }
+
+  .botanical-frame::after {
+    right: 0;
+    bottom: 9%;
+  }
+
+  .garden-rule::before,
+  .garden-rule::after {
+    position: absolute;
+    top: 50%;
+    width: min(30%, 20rem);
+    height: 1px;
+    content: "";
+    background: color-mix(in srgb, var(--color-moss) 38%, transparent);
+  }
+
+  .garden-rule::before {
+    left: 0;
+  }
+
+  .garden-rule::after {
+    right: 0;
+  }
+
+  .project-card {
+    box-shadow: 12px 14px 0 rgb(111 128 100 / 0.18);
+  }
+
+  .notebook-card {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2.15rem,
+      rgb(111 128 100 / 0.12) 2.2rem
+    );
+    box-shadow: 0 15px 35px rgb(39 56 44 / 0.08);
+  }
+
+  .project-carousel:focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 4px;
+    border-radius: 2rem;
+  }
+
+  .project-slide {
+    animation: project-enter 320ms ease-out;
+  }
+
+  .project-control {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
+    border-radius: 999px;
+    background: var(--color-cream);
+    color: var(--color-forest);
+    box-shadow: 0 8px 24px rgb(39 56 44 / 0.16);
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .project-control:hover:not(:disabled) {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .project-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+  }
+
+  .about-card {
+    box-shadow: inset 0 0 30px rgb(247 242 231 / 0.025);
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+
+  .about-card:hover {
+    background-color: rgb(247 242 231 / 0.12);
+    transform: translateY(-4px);
+  }
+
+  .resume-link {
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-forest) 28%, transparent);
+    padding: 0.5rem 0.85rem;
+    font-weight: 700;
+    color: var(--color-forest);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .resume-link:hover {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+}
+
+@keyframes project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .garden-rule {
+    padding-inline: 3rem;
+  }
+
+  .garden-rule::before,
+  .garden-rule::after {
+    width: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
