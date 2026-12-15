@@ -240,9 +240,9 @@ function Hero() {
   );
 }
 
-function FeaturedProject({ project }) {
+function FeaturedProject({ project, className = "" }) {
   return (
-    <article className="project-card relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-forest/20 bg-cream p-4 sm:p-5 lg:p-6">
+    <article className={`project-card relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-forest/20 bg-cream p-4 sm:p-5 lg:p-6 ${className}`}>
       <span aria-hidden="true" className="absolute -right-7 -top-7 rotate-12 font-serif text-[8rem] leading-none text-moss/10">❦</span>
       <div className="relative flex h-full flex-col">
         <h3 className="display-font text-3xl leading-[0.98] tracking-[-0.04em] text-forest sm:text-4xl">{project.title}</h3>
@@ -284,8 +284,14 @@ function Work() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          {projects.map((project) => (
-            <FeaturedProject key={project.id} project={project} />
+          {projects.map((project, index) => (
+            <FeaturedProject
+              className={projects.length % 2 === 1 && index === projects.length - 1
+                ? "lg:col-span-2 lg:w-[calc(50%-0.625rem)] lg:justify-self-center"
+                : ""}
+              key={project.id}
+              project={project}
+            />
           ))}
         </div>
       </div>
@@ -321,30 +327,31 @@ function ExperienceCard({ experience }) {
       </div>
 
       {finalProject && (
-        <div className="mt-5 rounded-[1.25rem] border border-moss/25 bg-linen/70 p-4 sm:p-5">
-          <p className="eyebrow">Final project</p>
-          <div className="mt-2 grid gap-4">
-            <div>
-              <h4 className="display-font text-2xl text-forest sm:text-3xl">{finalProject.title}</h4>
-              <p className="mt-1 font-serif font-bold text-rose">{finalProject.role}</p>
-              <p className="mt-3 max-w-2xl leading-relaxed text-forest/65">{finalProject.description}</p>
+        <div className="mt-auto flex w-full justify-center pt-5">
+          <div className="w-full rounded-[1.25rem] border border-moss/25 bg-linen/70 p-4 sm:p-5">
+            <div className="grid gap-4">
+              <div>
+                <h4 className="display-font text-2xl text-forest sm:text-3xl">{finalProject.title}</h4>
+                <p className="mt-1 font-serif font-bold text-rose">{finalProject.role}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-forest/65">{finalProject.description}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {finalProject.technologies.map((technology) => (
+                  <span key={technology} className="rounded-full border border-moss/25 bg-cream px-3 py-1.5 text-sm text-forest/70">
+                    {technology}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {finalProject.technologies.map((technology) => (
-                <span key={technology} className="rounded-full border border-moss/25 bg-cream px-3 py-1.5 text-sm text-forest/70">
-                  {technology}
-                </span>
-              ))}
-            </div>
+            {finalProject.href && (
+              <SiteLink
+                className="button-secondary mt-5"
+                href={finalProject.href}
+              >
+                See project details
+              </SiteLink>
+            )}
           </div>
-          {finalProject.href && (
-            <SiteLink
-              className="button-secondary mt-5"
-              href={finalProject.href}
-            >
-              See project details
-            </SiteLink>
-          )}
         </div>
       )}
     </article>
@@ -412,17 +419,6 @@ function Home() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="bg-cream px-5 pb-6 text-forest sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-moss/25 pt-5 text-sm text-forest/55 sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} {siteContent.name}</span>
-        <SiteLink className="transition hover:text-forest" href="/">Back to home</SiteLink>
-      </div>
-    </footer>
-  );
-}
-
 export default function App() {
   const [pathname, setPathname] = useState(window.location.pathname);
 
@@ -455,7 +451,6 @@ export default function App() {
     <>
       <Header pathname={normalizedPathname} />
       <main>{currentPage.component}</main>
-      <Footer />
     </>
   );
 }
