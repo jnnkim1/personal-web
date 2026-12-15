@@ -14,7 +14,7 @@ export const siteContent = {
   resumeUrl: "/resume.pdf",
   email: "joannekim806@gmail.com",
   socialLinks: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/jnnkim" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/jnnkim" },
     { label: "GitHub", href: "https://github.com/jnnkim1" },
   ],
   projects: [

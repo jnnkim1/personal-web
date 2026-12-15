@@ -389,13 +389,13 @@ function Contact() {
           <h2 className="display-font mx-auto max-w-5xl text-[clamp(3rem,7vw,5rem)] leading-[0.9] tracking-[-0.055em] text-forest">
             Contact
           </h2>
-          <a className="button-primary mt-5" href={`mailto:${siteContent.email}`}>{siteContent.email}</a>
+          <a className="button-primary mt-6 px-7 py-3 text-lg" href={`mailto:${siteContent.email}`}>{siteContent.email}</a>
 
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             {siteContent.socialLinks.map((link) => (
               <a
                 key={link.label}
-                className="rounded-full border border-forest/25 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-cream"
+                className="rounded-full border border-forest/25 px-7 py-3 text-lg text-forest transition hover:bg-forest hover:text-cream"
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
