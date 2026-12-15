@@ -5,9 +5,9 @@ export const siteContent = {
   initials: "JK",
   role: "Software Engineer",
   introduction:
-    "Hello! I’m a Computer Science major with a Computational Biology minor at the University of Colorado Boulder. I am an aspiring software engineer who enjoys learning new tools, figuring out how things work, and turning ideas into useful applications.",
+    "I’m a Computer Science major with a Computational Biology minor at the University of Colorado Boulder. I am an aspiring software engineer who enjoys learning new tools, figuring out how things work, and turning ideas into useful applications.",
   personalNote:
-    "I’m still building and learning as I go. Here’s a look at what I’ve made so far and what each project taught me.",
+    "",
   location: "Boulder, CO",
   portrait: "",
   portraitAlt: "Portrait of Joanne Kim",
@@ -22,7 +22,7 @@ export const siteContent = {
       id: "agentic-ai",
       number: "01",
       title: "Agentic AI Benchmarking Framework",
-      type: "Research project · Benchmarking framework",
+      type: "Research project",
       description:
         "A multi-agent benchmarking framework that evaluates the performance of agentic AI systems on automating research, code generation, model benchmarking, and reporting results for EHR diagnosis prediction.",
       learnings: [
@@ -36,7 +36,7 @@ export const siteContent = {
       id: "idx-property-search",
       number: "02",
       title: "IDX Property Search Platform",
-      type: "Internship project · Full-stack application",
+      type: "Full-stack application",
       description:
         "A Zillow/Redfin-style property search application built with React, Express, and a Dockerized MySQL database, supporting responsive search and detailed exploration across more than 40,000 real MLS listings.",
       learnings: [
@@ -44,13 +44,13 @@ export const siteContent = {
         "Built unit-tested filters, ellipsis pagination, property detail pages, a photo carousel, a lightbox gallery, and embedded Google Maps",
         "Resolved inconsistencies across JSON, coordinates, and database records while developing responsive listings, maps, and galleries",
       ],
-      href: "",
+      href: "https://github.com/jnnkim1/IDX-Exchange-SDE",
     },
     {
       id: "mancala-ai",
       number: "03",
       title: "Mancala AI",
-      type: "Course project · Adversarial search",
+      type: "Adversarial search",
       description:
         "A Python implementation of Mancala with complete game rules and AI players powered by minimax and alpha-beta pruning. I tested search depths, benchmarked performance, and compared the agents against random play.",
       learnings: [
@@ -64,7 +64,7 @@ export const siteContent = {
       id: "targeted-vaccination",
       number: "04",
       title: "Targeted Vaccination with Missing Data",
-      type: "Course research project · Network science",
+      type: "Course research project",
       description:
         "A simulation study comparing vaccination strategies across high-school, primary-school, workplace, and synthetic contact networks when people or connections are missing from the available data.",
       learnings: [
@@ -72,13 +72,13 @@ export const siteContent = {
         "Compared degree, random, acquaintance, updating-acquaintance, and hybrid strategies using paired tests, Holm correction, and confidence intervals",
         "Found that the hybrid strategy improved on degree targeting in seven of eight severe hub-biased conditions across the workplace and primary-school networks",
       ],
-      href: "",
+      href: "/projects/targeted-vaccination-paper.pdf",
     },
     {
       id: "recipe-book",
       number: "05",
       title: "Recipe Book",
-      type: "Learning project · CRUD application",
+      type: "CRUD application",
       description:
         "A straightforward recipe organizer where people can add, view, update, and delete recipes. It’s a simple app, but building the complete flow taught me how the pieces of an application work together.",
       learnings: [
@@ -117,11 +117,10 @@ export const siteContent = {
       organization: "Colorado Summer Institute in Biostatistics (CoSIBS)",
       date: "Summer 2026",
       description:
-        "Briefly explain what the program focused on, what you worked on, and the part of the experience that mattered most to you.",
+        "Conducted biomedical data science research using R, statistical modeling, and machine learning to analyze healthcare data and evaluate predictive models.",
       highlights: [
-        "A skill or technology you practiced",
-        "A project, workshop, or team experience",
-        "Something the program helped you understand better",
+        "Collaborated with biostatisticians and biomedical researchers to assess model performance, reliability, and reproducibility",
+        "Participated in a collaborative data science hackathon, developing statistical solutions to open-ended research problems",
       ],
       finalProject: {
         title: "Agentic AI Benchmarking Framework",
@@ -135,21 +134,20 @@ export const siteContent = {
     },
   ],
   about: [
-    "I’m someone who likes turning half-formed ideas into things people can actually see, use, and enjoy. I care about the thinking behind the work just as much as the finished result.",
-    "Add a few honest details here: how you found your way into this work, what you notice that other people miss, or what you can happily spend hours learning about.",
+    "",
   ],
   personalDetails: [
     {
       title: "Right now",
-      text: "Curerntly I am preparing to finish my degree in 2027, and I am also looking for full time software engineering positions.",
+      text: "I am currently preparing to finish my degree in 2027, and I am also looking for full time software engineering positions.",
     },
     {
       title: "Away from my desk",
-      text: "I love crafting, gardening, learning about new topics, cooking, and playing with my dog!",
+      text: "I love crafting, gardening, traveling, learning about new topics, cooking, and playing with my dog.",
     },
     {
       title: "I’ll always talk about",
-      text: "I love animals and have a hoard of backyard squirrels I love to talk about. I also love to talk about biology and psychology.",
+      text: "I love animals and have a hoard of backyard squirrels I love to talk about. I also love discussing biological and psychological topics.",
     },
   ],
 };
