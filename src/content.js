@@ -80,13 +80,13 @@ export const siteContent = {
       title: "Recipe Book",
       type: "CRUD application",
       description:
-        "A straightforward recipe organizer where people can add, view, update, and delete recipes. It’s a simple app, but building the complete flow taught me how the pieces of an application work together.",
+        "A full-stack Next.js recipe manager where users can create accounts, save and search personal recipes, edit or delete entries, and follow an interactive Cook Mode that scales ingredient quantities, tracks cooking progress, and saves reviews and dish photos.",
       learnings: [
-        "Designing forms that are clear and easy to use",
-        "Keeping create, edit, and delete states predictable",
-        "Following one feature from the interface through the data flow",
+        "Built account-based recipe CRUD with Next.js API routes, NextAuth, MongoDB, and image uploads",
+        "Created searchable recipe cards and detail modals with ingredient and instruction views plus edit and delete controls",
+        "Designed a four-stage Cook Mode with half and double quantity scaling, checklists, review and photo uploads, and a cooking history log",
       ],
-      href: "",
+      href: "https://github.com/jnnkim1/recipe-app",
     },
   ],
   // Add another object to this array whenever you want a new experience card.
@@ -108,7 +108,7 @@ export const siteContent = {
         description:
           "This application was developed during my IDX Exchange internship. See the Projects section for the complete project overview.",
         technologies: ["React", "Express", "MySQL", "Docker"],
-        href: "#projects",
+        href: "/projects",
         projectId: "idx-property-search",
       },
     },
@@ -128,7 +128,7 @@ export const siteContent = {
         description:
           "This project was completed during CoSIBS. See the Projects section for the full description and what I learned while building it.",
         technologies: ["LangChain", "Azure OpenAI", "Docker"],
-        href: "#projects",
+        href: "/projects",
         projectId: "agentic-ai",
       },
     },
