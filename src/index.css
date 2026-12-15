@@ -8,8 +8,9 @@
   --color-sage: #aeb9a0;
   --color-rose: #a85f62;
   --color-marigold: #d1a24f;
-  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-sans: "Jua", "Trebuchet MS", sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
+  --font-display: "Kavoon", Georgia, serif;
 }
 
 @layer base {
@@ -51,8 +52,10 @@
 
 @layer components {
   .display-font {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 400;
+    font-style: normal;
+    opacity: 0.92;
   }
 
   .paper-texture {
@@ -135,12 +138,6 @@
     transform: translateY(-2px);
   }
 
-  .seal {
-    box-shadow:
-      0 0 0 3px var(--color-cream),
-      0 0 0 4px color-mix(in srgb, var(--color-forest) 35%, transparent);
-  }
-
   .botanical-frame::before,
   .botanical-frame::after {
     position: absolute;
@@ -193,49 +190,6 @@
     box-shadow: 0 15px 35px rgb(39 56 44 / 0.08);
   }
 
-  .project-carousel:focus-visible {
-    outline: 3px solid var(--color-marigold);
-    outline-offset: 4px;
-    border-radius: 2rem;
-  }
-
-  .project-slide {
-    animation: project-enter 320ms ease-out;
-  }
-
-  .project-control {
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
-    border-radius: 999px;
-    background: var(--color-cream);
-    color: var(--color-forest);
-    box-shadow: 0 8px 24px rgb(39 56 44 / 0.16);
-    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
-  }
-
-  .project-control:hover:not(:disabled) {
-    background: var(--color-forest);
-    color: var(--color-cream);
-  }
-
-  .project-control:disabled {
-    cursor: not-allowed;
-    opacity: 0.35;
-  }
-
-  .about-card {
-    box-shadow: inset 0 0 30px rgb(247 242 231 / 0.025);
-    transition: background-color 180ms ease, transform 180ms ease;
-  }
-
-  .about-card:hover {
-    background-color: rgb(247 242 231 / 0.12);
-    transform: translateY(-4px);
-  }
-
   .resume-link {
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--color-forest) 28%, transparent);
@@ -248,17 +202,6 @@
   .resume-link:hover {
     background: var(--color-forest);
     color: var(--color-cream);
-  }
-}
-
-@keyframes project-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 

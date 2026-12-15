@@ -1,54 +1,86 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { siteContent } from "./content.js";
 
-function Header() {
+function SiteLink({ href, onClick, ...props }) {
+  const handleClick = (event) => {
+    onClick?.(event);
+    if (
+      event.defaultPrevented
+      || event.button !== 0
+      || event.metaKey
+      || event.ctrlKey
+      || event.shiftKey
+      || event.altKey
+    ) return;
+
+    event.preventDefault();
+    const target = new URL(href, window.location.origin);
+    const currentLocation = `${window.location.pathname}${window.location.hash}`;
+    const targetLocation = `${target.pathname}${target.hash}`;
+
+    if (currentLocation !== targetLocation) {
+      window.history.pushState({}, "", href);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+
+    if (target.hash) {
+      window.setTimeout(() => {
+        document.querySelector(target.hash)?.scrollIntoView({ behavior: "smooth" });
+      }, 0);
+    } else if (currentLocation === targetLocation) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return <a href={href} onClick={handleClick} {...props} />;
+}
+
+function Header({ pathname }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
   const links = [
-    ["Projects", "#projects"],
-    ["Experiences", "#experience"],
-    ["About", "#about"],
-    ["Contact", "#contact"],
+    ["Home", "/"],
+    ["Projects", "/projects"],
+    ["Experiences", "/experiences"],
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-forest/20 bg-cream/90 px-4 py-2 shadow-[0_10px_30px_rgba(39,56,44,0.08)] backdrop-blur-xl">
-        <a
-          href="#top"
-          aria-label={`${siteContent.name}, home`}
-          className="seal grid size-9 place-items-center rounded-full bg-forest font-serif text-xs font-bold tracking-wide text-cream"
-          onClick={closeMenu}
-        >
-          {siteContent.initials}
-        </a>
-
-        <nav className="hidden items-center gap-6 text-sm font-semibold md:flex" aria-label="Main navigation">
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="flex w-full items-center justify-between border-b border-forest/20 bg-cream/95 px-5 py-3 shadow-[0_10px_30px_rgba(39,56,44,0.08)] backdrop-blur-xl sm:px-8 lg:px-12">
+        <nav className="hidden items-center gap-2 text-lg md:flex" aria-label="Main navigation">
           {links.map(([label, href]) => (
-            <a className="nav-link" href={href} key={href}>{label}</a>
+            <SiteLink
+              aria-current={pathname === href ? "page" : undefined}
+              className={`nav-link inline-flex min-h-11 items-center px-3 ${pathname === href ? "text-rose" : ""}`}
+              href={href}
+              key={href}
+            >
+              {label}
+            </SiteLink>
           ))}
         </nav>
 
-        <a
-          className="hidden rounded-full border border-forest/30 bg-linen px-4 py-2 text-sm font-semibold text-forest transition hover:bg-forest hover:text-cream md:block"
-          href={`mailto:${siteContent.email}`}
+        <SiteLink
+          className="hidden min-h-11 items-center rounded-full border border-forest/30 bg-linen px-6 py-2.5 text-lg text-forest transition hover:bg-forest hover:text-cream md:inline-flex"
+          href="/#contact"
         >
-          Send a note
-        </a>
+          Contact
+        </SiteLink>
 
         <button
           type="button"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          className="grid size-9 place-items-center rounded-full border border-forest/25 text-forest md:hidden"
+          className="ml-auto grid size-12 place-items-center border border-forest/25 text-forest md:hidden"
           onClick={() => setMenuOpen((current) => !current)}
         >
           <span className="sr-only">Menu</span>
-          <span className="flex w-4 flex-col gap-1.5">
-            <span className={`h-px w-full bg-current transition ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
-            <span className={`h-px w-full bg-current transition ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+          <span className="flex w-5 flex-col gap-2">
+            <span className={`h-px w-full bg-current transition ${menuOpen ? "translate-y-[4.5px] rotate-45" : ""}`} />
+            <span className={`h-px w-full bg-current transition ${menuOpen ? "-translate-y-[4.5px] -rotate-45" : ""}`} />
           </span>
         </button>
       </div>
@@ -56,14 +88,23 @@ function Header() {
       {menuOpen && (
         <nav
           id="mobile-menu"
-          className="mx-auto mt-2 flex max-w-screen-2xl flex-col rounded-[1.25rem] border border-forest/20 bg-cream p-3 font-serif text-xl shadow-xl md:hidden"
+          className="flex w-full flex-col border-b border-forest/20 bg-cream p-3 text-xl shadow-xl md:hidden"
           aria-label="Mobile navigation"
         >
           {links.map(([label, href]) => (
-            <a key={href} className="rounded-xl px-4 py-3 hover:bg-linen" href={href} onClick={closeMenu}>
+            <SiteLink
+              aria-current={pathname === href ? "page" : undefined}
+              key={href}
+              className={`min-h-14 px-5 py-4 hover:bg-linen ${pathname === href ? "text-rose" : ""}`}
+              href={href}
+              onClick={closeMenu}
+            >
               {label}
-            </a>
+            </SiteLink>
           ))}
+          <SiteLink className="min-h-14 px-5 py-4 hover:bg-linen" href="/#contact" onClick={closeMenu}>
+            Contact
+          </SiteLink>
         </nav>
       )}
     </header>
@@ -97,7 +138,7 @@ function ResumeViewer() {
         View résumé
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div
           className="resume-backdrop fixed inset-0 z-[100] grid place-items-center bg-forest/65 p-3 backdrop-blur-sm sm:p-6"
           role="presentation"
@@ -154,7 +195,8 @@ function ResumeViewer() {
               </footer>
             )}
           </section>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
@@ -162,14 +204,14 @@ function ResumeViewer() {
 
 function Hero() {
   return (
-    <section id="top" className="paper-texture relative overflow-hidden px-5 pb-5 pt-24 sm:px-8 sm:pt-24 lg:px-12">
+    <section className="relative min-h-[calc(100vh-2rem)] overflow-hidden px-5 pb-24 pt-24 sm:px-8 sm:pt-24 lg:px-12">
       <div className="pointer-events-none absolute -left-28 top-36 size-72 rounded-full bg-sage/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-16 size-80 rounded-full bg-rose/15 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.62fr)] lg:items-center">
         <div className="relative z-10 pt-2">
           <h1 className="display-font max-w-4xl text-[clamp(3.2rem,7vw,6.2rem)] leading-[0.86] tracking-[-0.06em] text-forest">
-            Hello, I&apos;m <br></br><span className="text-rose">{siteContent.name}.</span>
+            Hello, I&apos;m <br></br><span className="text-rose">{siteContent.name}</span>
           </h1>
 
           <div className="mt-5 max-w-xl border-l-2 border-moss/45 pl-5">
@@ -178,7 +220,7 @@ function Hero() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            <a className="button-primary" href="#projects">Explore my work</a>
+            <SiteLink className="button-primary" href="/projects">Explore my work</SiteLink>
             <ResumeViewer />
           </div>
         </div>
@@ -198,42 +240,16 @@ function Hero() {
   );
 }
 
-function ProjectArrow({ direction }) {
-  const isPrevious = direction === "previous";
-
-  return (
-    <svg aria-hidden="true" className="size-5" viewBox="0 0 20 20" fill="none">
-      <path
-        d={isPrevious ? "M16 10H4m5-5-5 5 5 5" : "M4 10h12m-5-5 5 5-5 5"}
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function FeaturedProject({ project }) {
   return (
-    <article className="project-card relative overflow-hidden rounded-[1.5rem] border border-forest/20 bg-cream p-4 sm:p-5 lg:p-6">
+    <article className="project-card relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-forest/20 bg-cream p-4 sm:p-5 lg:p-6">
       <span aria-hidden="true" className="absolute -right-7 -top-7 rotate-12 font-serif text-[8rem] leading-none text-moss/10">❦</span>
-      <div className="relative grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-7">
-        <div>
-          <p className="eyebrow">{project.type}</p>
-          <h3 className="display-font mt-2 text-3xl leading-[0.98] tracking-[-0.04em] text-forest sm:text-4xl">{project.title}</h3>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-forest/70">{project.description}</p>
-          {project.href && (
-            <a className="button-primary mt-5" href={project.href} target="_blank" rel="noreferrer">
-              View project
-            </a>
-          )}
-        </div>
+      <div className="relative flex h-full flex-col">
+        <h3 className="display-font text-3xl leading-[0.98] tracking-[-0.04em] text-forest sm:text-4xl">{project.title}</h3>
+        <p className="mt-3 text-base leading-relaxed text-forest/70">{project.description}</p>
 
-        <div className="notebook-card rotate-[0.6deg] rounded-[1.25rem] border border-moss/25 bg-linen p-4 sm:p-5">
-          <p className="font-serif text-lg font-bold text-forest">What took root</p>
-          <div className="mt-3 h-px bg-moss/25" />
-          <ul className="mt-3 space-y-2">
+        <div className="notebook-card mt-5 rounded-[1.25rem] border border-moss/25 bg-linen p-4 sm:p-5">
+          <ul className="space-y-2">
             {project.learnings.map((learning) => (
               <li key={learning} className="flex gap-4 leading-relaxed text-forest/70">
                 <span aria-hidden="true" className="mt-0.5 font-serif text-lg text-rose">✿</span>
@@ -242,83 +258,36 @@ function FeaturedProject({ project }) {
             ))}
           </ul>
         </div>
+
+        {project.href && (
+          <a className="button-primary mt-5 self-start" href={project.href} target="_blank" rel="noreferrer">
+            View project
+          </a>
+        )}
       </div>
     </article>
   );
 }
 
 function Work() {
-  const [currentProject, setCurrentProject] = useState(0);
   const projects = siteContent.projects;
-  const project = projects[currentProject];
-
-  useEffect(() => {
-    const selectLinkedProject = (event) => {
-      const linkedProjectIndex = projects.findIndex(({ id }) => id === event.detail);
-      if (linkedProjectIndex >= 0) setCurrentProject(linkedProjectIndex);
-    };
-
-    window.addEventListener("portfolio:select-project", selectLinkedProject);
-    return () => window.removeEventListener("portfolio:select-project", selectLinkedProject);
-  }, [projects]);
-
-  const showPrevious = () => {
-    setCurrentProject((current) => (current - 1 + projects.length) % projects.length);
-  };
-
-  const showNext = () => {
-    setCurrentProject((current) => (current + 1) % projects.length);
-  };
 
   return (
-    <section id="projects" className="scroll-mt-24 bg-linen px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
+    <section className="paper-texture min-h-screen px-5 pb-14 pt-28 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="mb-5 grid gap-3 lg:grid-cols-[1fr_26rem] lg:items-end">
           <div>
-            <p className="eyebrow">Projects</p>
-            <h2 className="display-font mt-2 max-w-4xl text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
-              Things I&apos;ve been <span className="text-rose">growing.</span>
+            <h2 className="display-font max-w-4xl text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
+              Projects
             </h2>
           </div>
         </div>
 
-        <div
-          className="project-carousel relative px-5 sm:px-8 lg:px-10"
-          tabIndex={0}
-          aria-label="Project carousel"
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") showPrevious();
-            if (event.key === "ArrowRight") showNext();
-          }}
-        >
-          <button
-            type="button"
-            className="project-control absolute left-5 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 sm:left-8 lg:left-10"
-            aria-label="Previous project"
-            onClick={showPrevious}
-            disabled={projects.length < 2}
-          >
-            <ProjectArrow direction="previous" />
-          </button>
-
-          <div className="project-slide" key={project.title}>
-            <FeaturedProject project={project} />
-          </div>
-
-          <button
-            type="button"
-            className="project-control absolute right-5 top-1/2 z-10 translate-x-1/2 -translate-y-1/2 sm:right-8 lg:right-10"
-            aria-label="Next project"
-            onClick={showNext}
-            disabled={projects.length < 2}
-          >
-            <ProjectArrow direction="next" />
-          </button>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {projects.map((project) => (
+            <FeaturedProject key={project.id} project={project} />
+          ))}
         </div>
-
-        <p className="mt-4 text-center text-sm font-semibold tabular-nums text-forest/55" aria-live="polite">
-          {currentProject + 1} / {projects.length}
-        </p>
       </div>
     </section>
   );
@@ -328,7 +297,7 @@ function ExperienceCard({ experience }) {
   const finalProject = experience.finalProject;
 
   return (
-    <article className="rounded-[1.5rem] border border-forest/20 bg-cream p-5 shadow-[10px_10px_0_rgba(102,120,95,0.14)] sm:p-6">
+    <article className="project-card flex h-full flex-col rounded-[1.5rem] border border-forest/20 bg-cream p-5 sm:p-6">
       <div className="flex flex-col gap-3 border-b border-moss/25 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="display-font text-3xl leading-tight text-forest sm:text-4xl">{experience.program}</h3>
@@ -339,7 +308,7 @@ function ExperienceCard({ experience }) {
         </span>
       </div>
 
-      <div className="grid gap-5 pt-4 md:grid-cols-[1fr_0.9fr]">
+      <div className="grid gap-4 pt-4">
         <p className="text-base leading-relaxed text-forest/70">{experience.description}</p>
         <ul className="space-y-2">
           {experience.highlights.map((highlight) => (
@@ -352,15 +321,15 @@ function ExperienceCard({ experience }) {
       </div>
 
       {finalProject && (
-        <div className="mt-4 rounded-[1.25rem] border border-moss/25 bg-linen/70 p-4 sm:p-5">
+        <div className="mt-5 rounded-[1.25rem] border border-moss/25 bg-linen/70 p-4 sm:p-5">
           <p className="eyebrow">Final project</p>
-          <div className="mt-2 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
+          <div className="mt-2 grid gap-4">
             <div>
               <h4 className="display-font text-2xl text-forest sm:text-3xl">{finalProject.title}</h4>
               <p className="mt-1 font-serif font-bold text-rose">{finalProject.role}</p>
               <p className="mt-3 max-w-2xl leading-relaxed text-forest/65">{finalProject.description}</p>
             </div>
-            <div className="flex max-w-sm flex-wrap gap-2 md:justify-end">
+            <div className="flex flex-wrap gap-2">
               {finalProject.technologies.map((technology) => (
                 <span key={technology} className="rounded-full border border-moss/25 bg-cream px-3 py-1.5 text-sm text-forest/70">
                   {technology}
@@ -369,17 +338,12 @@ function ExperienceCard({ experience }) {
             </div>
           </div>
           {finalProject.href && (
-            <a
+            <SiteLink
               className="button-secondary mt-5"
               href={finalProject.href}
-              onClick={() => {
-                if (finalProject.projectId) {
-                  window.dispatchEvent(new CustomEvent("portfolio:select-project", { detail: finalProject.projectId }));
-                }
-              }}
             >
               See project details
-            </a>
+            </SiteLink>
           )}
         </div>
       )}
@@ -389,57 +353,20 @@ function ExperienceCard({ experience }) {
 
 function Experiences() {
   return (
-    <section id="experience" className="paper-texture scroll-mt-24 px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
+    <section className="paper-texture min-h-screen px-5 pb-14 pt-28 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-6 lg:grid-cols-[0.58fr_1.42fr] lg:gap-8">
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <p className="eyebrow">Experiences</p>
-            <h2 className="display-font mt-2 max-w-md text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
-              Seasons of <span className="text-rose">learning.</span>
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {siteContent.experiences.map((experience) => (
-              <ExperienceCard
-                key={`${experience.program}-${experience.organization}-${experience.date}`}
-                experience={experience}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="scroll-mt-20 bg-forest px-5 py-12 text-cream sm:px-8 sm:py-14 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-6 lg:grid-cols-[0.55fr_1.45fr]">
-          <div>
-            <p className="eyebrow text-cream/55">A field note</p>
-            <h2 className="display-font mt-2 max-w-sm text-3xl leading-[0.95] tracking-[-0.04em] sm:text-5xl">
-              A little more <span className="text-marigold">about me.</span>
-            </h2>
-          </div>
-          <div>
-            {siteContent.about.map((paragraph) => (
-              <p key={paragraph} className="mb-3 max-w-4xl text-lg leading-[1.4] tracking-[-0.02em] text-cream/82 sm:text-2xl">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className="mb-5">
+          <h2 className="display-font max-w-4xl text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
+            Experiences
+          </h2>
         </div>
 
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {siteContent.personalDetails.map((detail, index) => (
-            <article key={detail.title} className={`about-card rounded-[1.5rem] border border-cream/15 bg-cream/8 p-5 ${index === 1 ? "md:-translate-y-1" : ""}`}>
-              <span aria-hidden="true" className="font-serif text-2xl text-marigold">{index === 0 ? "❦" : index === 1 ? "✿" : "☼"}</span>
-              <h3 className="display-font mt-3 text-2xl">{detail.title}</h3>
-              <p className="mt-2 max-w-sm leading-relaxed text-cream/60">{detail.text}</p>
-            </article>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {siteContent.experiences.map((experience) => (
+            <ExperienceCard
+              key={`${experience.program}-${experience.organization}-${experience.date}`}
+              experience={experience}
+            />
           ))}
         </div>
       </div>
@@ -449,11 +376,11 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" className="paper-texture scroll-mt-20 px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
+    <section id="contact" className="relative z-10 -mt-14 scroll-mt-24 px-5 pb-14 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-[1.75rem] border border-forest/20 bg-cream/75 p-6 text-center shadow-[0_18px_60px_rgba(39,56,44,0.08)] sm:p-8">
-          <h2 className="display-font mx-auto mt-2 max-w-5xl text-[clamp(3rem,7vw,5rem)] leading-[0.9] tracking-[-0.055em] text-forest">
-            Get in <span className="text-rose">contact.</span>
+        <div className="rounded-[1.75rem] border border-forest/20 bg-cream/90 p-6 text-center shadow-[0_18px_60px_rgba(39,56,44,0.1)] backdrop-blur-sm sm:p-8">
+          <h2 className="display-font mx-auto max-w-5xl text-[clamp(3rem,7vw,5rem)] leading-[0.9] tracking-[-0.055em] text-forest">
+            Contact
           </h2>
           <a className="button-primary mt-5" href={`mailto:${siteContent.email}`}>{siteContent.email}</a>
 
@@ -476,28 +403,58 @@ function Contact() {
   );
 }
 
+function Home() {
+  return (
+    <div className="paper-texture">
+      <Hero />
+      <Contact />
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-cream px-5 pb-6 text-forest sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-moss/25 pt-5 text-sm text-forest/55 sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} {siteContent.name}</span>
-        <a className="transition hover:text-forest" href="#top">Back to the beginning</a>
+        <SiteLink className="transition hover:text-forest" href="/">Back to home</SiteLink>
       </div>
     </footer>
   );
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const updatePathname = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", updatePathname);
+    return () => window.removeEventListener("popstate", updatePathname);
+  }, []);
+
+  const normalizedPathname = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  const pages = {
+    "/": { title: "Home", component: <Home /> },
+    "/projects": { title: "Projects", component: <Work /> },
+    "/experiences": { title: "Experiences", component: <Experiences /> },
+  };
+  const currentPage = pages[normalizedPathname] ?? pages["/"];
+
+  useEffect(() => {
+    document.title = `${currentPage.title} | ${siteContent.name}`;
+    if (window.location.hash) {
+      window.requestAnimationFrame(() => {
+        document.querySelector(window.location.hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [normalizedPathname, currentPage.title]);
+
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Work />
-        <Experiences />
-        <About />
-        <Contact />
-      </main>
+      <Header pathname={normalizedPathname} />
+      <main>{currentPage.component}</main>
       <Footer />
     </>
   );
