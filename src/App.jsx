@@ -168,9 +168,8 @@ function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.62fr)] lg:items-center">
         <div className="relative z-10 pt-2">
-          <p className="eyebrow mb-4">{siteContent.role} · {siteContent.location}</p>
           <h1 className="display-font max-w-4xl text-[clamp(3.2rem,7vw,6.2rem)] leading-[0.86] tracking-[-0.06em] text-forest">
-            Hello, I&apos;m <br></br><span className="text-rose italic">{siteContent.name}.</span>
+            Hello, I&apos;m <br></br><span className="text-rose">{siteContent.name}.</span>
           </h1>
 
           <div className="mt-5 max-w-xl border-l-2 border-moss/45 pl-5">
@@ -195,9 +194,6 @@ function Hero() {
         </div>
       </div>
 
-      <div className="garden-rule relative mx-auto mt-2 max-w-7xl py-2 text-center font-serif text-sm italic text-forest/55">
-        A small digital garden of projects, notes, and things I am learning
-      </div>
     </section>
   );
 }
@@ -228,12 +224,14 @@ function FeaturedProject({ project }) {
           <h3 className="display-font mt-2 text-3xl leading-[0.98] tracking-[-0.04em] text-forest sm:text-4xl">{project.title}</h3>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-forest/70">{project.description}</p>
           {project.href && (
-            <a className="button-primary mt-5" href={project.href}>View project</a>
+            <a className="button-primary mt-5" href={project.href} target="_blank" rel="noreferrer">
+              View project
+            </a>
           )}
         </div>
 
         <div className="notebook-card rotate-[0.6deg] rounded-[1.25rem] border border-moss/25 bg-linen p-4 sm:p-5">
-          <p className="font-serif text-lg font-bold italic text-forest">What took root</p>
+          <p className="font-serif text-lg font-bold text-forest">What took root</p>
           <div className="mt-3 h-px bg-moss/25" />
           <ul className="mt-3 space-y-2">
             {project.learnings.map((learning) => (
@@ -277,15 +275,10 @@ function Work() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-5 grid gap-3 lg:grid-cols-[1fr_26rem] lg:items-end">
           <div>
-            <p className="eyebrow">Selected work</p>
+            <p className="eyebrow">Projects</p>
             <h2 className="display-font mt-2 max-w-4xl text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
-              Things I&apos;ve been <span className="italic text-rose">growing.</span>
+              Things I&apos;ve been <span className="text-rose">growing.</span>
             </h2>
-          </div>
-          <div>
-            <p className="max-w-md text-base leading-relaxed text-forest/60">
-              Projects, experiments, and the lessons that came from making them one careful step at a time.
-            </p>
           </div>
         </div>
 
@@ -341,7 +334,7 @@ function ExperienceCard({ experience }) {
           <h3 className="display-font text-3xl leading-tight text-forest sm:text-4xl">{experience.program}</h3>
           <p className="mt-1 text-forest/60">{experience.organization}</p>
         </div>
-        <span className="w-fit shrink-0 rounded-full border border-moss/25 bg-linen px-4 py-2 font-serif text-sm italic text-forest">
+        <span className="w-fit shrink-0 rounded-full border border-moss/25 bg-linen px-4 py-2 font-serif text-sm text-forest">
           {experience.date}
         </span>
       </div>
@@ -364,7 +357,7 @@ function ExperienceCard({ experience }) {
           <div className="mt-2 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
             <div>
               <h4 className="display-font text-2xl text-forest sm:text-3xl">{finalProject.title}</h4>
-              <p className="mt-1 font-serif font-bold italic text-rose">{finalProject.role}</p>
+              <p className="mt-1 font-serif font-bold text-rose">{finalProject.role}</p>
               <p className="mt-3 max-w-2xl leading-relaxed text-forest/65">{finalProject.description}</p>
             </div>
             <div className="flex max-w-sm flex-wrap gap-2 md:justify-end">
@@ -402,11 +395,8 @@ function Experiences() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="eyebrow">Experiences</p>
             <h2 className="display-font mt-2 max-w-md text-3xl leading-[0.95] tracking-[-0.04em] text-forest sm:text-5xl">
-              Seasons of <span className="italic text-rose">learning.</span>
+              Seasons of <span className="text-rose">learning.</span>
             </h2>
-            <p className="mt-3 max-w-sm leading-relaxed text-forest/60">
-              The programs, collaborations, and projects that have shaped how I approach my work.
-            </p>
           </div>
 
           <div className="space-y-6">
@@ -431,7 +421,7 @@ function About() {
           <div>
             <p className="eyebrow text-cream/55">A field note</p>
             <h2 className="display-font mt-2 max-w-sm text-3xl leading-[0.95] tracking-[-0.04em] sm:text-5xl">
-              A little more <span className="italic text-marigold">about me.</span>
+              A little more <span className="text-marigold">about me.</span>
             </h2>
           </div>
           <div>
@@ -462,13 +452,9 @@ function Contact() {
     <section id="contact" className="paper-texture scroll-mt-20 px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-[1.75rem] border border-forest/20 bg-cream/75 p-6 text-center shadow-[0_18px_60px_rgba(39,56,44,0.08)] sm:p-8">
-          <p className="eyebrow">Contact</p>
           <h2 className="display-font mx-auto mt-2 max-w-5xl text-[clamp(3rem,7vw,5rem)] leading-[0.9] tracking-[-0.055em] text-forest">
-            Get in <span className="italic text-rose">contact.</span>
+            Get in <span className="text-rose">contact.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-forest/65">
-            If you would like to ask about my work, share an idea, or simply introduce yourself, my inbox is open.
-          </p>
           <a className="button-primary mt-5" href={`mailto:${siteContent.email}`}>{siteContent.email}</a>
 
           <div className="mt-5 flex flex-wrap justify-center gap-3">
